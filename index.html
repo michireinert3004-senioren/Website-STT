@@ -1,0 +1,1197 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Seniorenbeirat Team Trittau – Gemeinsam aktiv in Trittau</title>
+  <style>
+    :root {
+      --primary: #164e63;       /* Ruhiges, kontraststarkes Tiefblau */
+      --primary-dark: #0e3442;
+      --accent: #b45309;        /* Warmes Bernstein für klare Akzente */
+      --bg-body: #f8fafc;
+      --bg-card: #ffffff;
+      --bg-muted: #e2e8f0;
+      --text-main: #0f172a;
+      --text-muted: #334155;
+      --border-color: #cbd5e1;
+      --focus-ring: #d97706;
+      --base-font-size: 19px;   /* Seniorengerechte Grundschriftgröße */
+    }
+
+    html {
+      font-size: var(--base-font-size);
+      scroll-behavior: smooth;
+    }
+
+    html.large-text {
+      --base-font-size: 22px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      line-height: 1.65;
+    }
+
+    /* Sprunglink für Tastaturnutzer / Screenreader */
+    .skip-link {
+      position: absolute;
+      top: -100px;
+      left: 1rem;
+      background: var(--primary);
+      color: #fff;
+      padding: 0.75rem 1.25rem;
+      border-radius: 0.5rem;
+      font-weight: 700;
+      z-index: 1000;
+      text-decoration: none;
+    }
+    .skip-link:focus {
+      top: 1rem;
+    }
+
+    /* Fokus-Rahmen für Barrierefreiheit */
+    a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
+      outline: 3px solid var(--focus-ring);
+      outline-offset: 3px;
+    }
+
+    /* Obere Service-Leiste */
+    .top-bar {
+      background-color: var(--primary-dark);
+      color: #ffffff;
+      padding: 0.5rem 1.5rem;
+      font-size: 0.88rem;
+    }
+    .top-bar-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .top-bar a {
+      color: #ffffff;
+      text-decoration: underline;
+    }
+    .font-toggle-btn {
+      background: #ffffff;
+      color: var(--primary-dark);
+      border: 2px solid #ffffff;
+      border-radius: 0.4rem;
+      padding: 0.3rem 0.75rem;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .font-toggle-btn:hover {
+      background: var(--bg-muted);
+    }
+
+    /* Header & Navigation */
+    header {
+      background-color: #ffffff;
+      border-bottom: 3px solid var(--primary);
+      position: sticky;
+      top: 0;
+      z-index: 500;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+    }
+    .header-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      text-decoration: none;
+      color: var(--primary-dark);
+    }
+    .brand-badge {
+      width: 52px;
+      height: 52px;
+      background-color: var(--primary);
+      color: #ffffff;
+      border-radius: 0.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.25rem;
+      flex-shrink: 0;
+    }
+    .brand-title {
+      font-size: 1.3rem;
+      font-weight: 800;
+      line-height: 1.2;
+      display: block;
+    }
+    .brand-subtitle {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      display: block;
+    }
+
+    nav ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .nav-btn {
+      background-color: transparent;
+      color: var(--text-main);
+      border: 2px solid transparent;
+      border-radius: 0.5rem;
+      padding: 0.6rem 1rem;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.15s, color 0.15s;
+    }
+    .nav-btn:hover {
+      background-color: var(--bg-muted);
+    }
+    .nav-btn[aria-current="page"] {
+      background-color: var(--primary);
+      color: #ffffff;
+    }
+
+    /* Hauptbereich */
+    main {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 4rem;
+    }
+
+    .page-section {
+      display: none;
+    }
+    .page-section.active {
+      display: block;
+    }
+
+    /* Hero-Bereich (angelehnt an Seniorenbeirat Kiel: großes Einstiegsbild + klare Botschaft) */
+    .hero {
+      background-color: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: 1rem;
+      overflow: hidden;
+      margin-bottom: 2.5rem;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      align-items: stretch;
+    }
+    @media (max-width: 860px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .hero-content {
+      padding: 2.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .hero-eyebrow {
+      display: inline-block;
+      background-color: #e0f2fe;
+      color: var(--primary-dark);
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+      width: fit-content;
+    }
+    .hero h1 {
+      margin: 0 0 1rem;
+      font-size: 2rem;
+      line-height: 1.25;
+      color: var(--primary-dark);
+    }
+    .hero p {
+      margin: 0 0 1.5rem;
+      color: var(--text-muted);
+    }
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+    }
+    .btn {
+      display: inline-block;
+      padding: 0.75rem 1.35rem;
+      border-radius: 0.5rem;
+      font-size: 1rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: 2px solid transparent;
+      text-align: center;
+    }
+    .btn-primary {
+      background-color: var(--primary);
+      color: #ffffff;
+    }
+    .btn-primary:hover {
+      background-color: var(--primary-dark);
+    }
+    .btn-secondary {
+      background-color: #ffffff;
+      color: var(--primary-dark);
+      border-color: var(--primary);
+    }
+    .btn-secondary:hover {
+      background-color: #f0f9ff;
+    }
+
+    /* Saubere Bildplatzhalter */
+    .photo-placeholder {
+      background-color: #e2e8f0;
+      border: 2px dashed #64748b;
+      color: #1e293b;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 1.75rem;
+      min-height: 260px;
+    }
+    .photo-placeholder.hero-photo {
+      border: none;
+      border-left: 2px dashed #94a3b8;
+      min-height: 340px;
+      background: linear-gradient(135deg, #e0f2fe 0%, #e2e8f0 100%);
+    }
+    @media (max-width: 860px) {
+      .photo-placeholder.hero-photo {
+        border-left: none;
+        border-top: 2px dashed #94a3b8;
+      }
+    }
+    .photo-icon {
+      font-size: 2.2rem;
+      margin-bottom: 0.5rem;
+    }
+    .photo-title {
+      font-weight: 800;
+      font-size: 1.05rem;
+      margin-bottom: 0.35rem;
+      color: var(--primary-dark);
+    }
+    .photo-hint {
+      font-size: 0.88rem;
+      color: #334155;
+      max-width: 340px;
+    }
+
+    /* Überschriften & Karten */
+    h2 {
+      font-size: 1.65rem;
+      color: var(--primary-dark);
+      margin: 0 0 0.75rem;
+      border-bottom: 2px solid var(--bg-muted);
+      padding-bottom: 0.4rem;
+    }
+    h3 {
+      font-size: 1.25rem;
+      color: var(--primary-dark);
+      margin: 0 0 0.5rem;
+    }
+    .section-intro {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      margin-bottom: 1.75rem;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2.5rem;
+    }
+    .card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 0.85rem;
+      padding: 1.5rem;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* Terminliste / Veranstaltungen */
+    .event-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+      margin-bottom: 2rem;
+    }
+    .event-item {
+      background-color: #ffffff;
+      border: 1px solid var(--border-color);
+      border-left: 6px solid var(--primary);
+      border-radius: 0.75rem;
+      padding: 1.25rem 1.5rem;
+      display: grid;
+      grid-template-columns: 210px 1fr;
+      gap: 1.25rem;
+      align-items: start;
+    }
+    @media (max-width: 720px) {
+      .event-item {
+        grid-template-columns: 1fr;
+        gap: 0.5rem;
+      }
+    }
+    .event-date {
+      font-weight: 800;
+      color: var(--primary-dark);
+      font-size: 1.05rem;
+    }
+    .event-time {
+      display: block;
+      font-weight: 600;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-top: 0.2rem;
+    }
+    .event-title {
+      font-weight: 800;
+      font-size: 1.15rem;
+      margin: 0 0 0.35rem;
+      color: var(--text-main);
+    }
+    .event-meta {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 0.96rem;
+    }
+    .badge-note {
+      display: inline-block;
+      margin-top: 0.5rem;
+      background-color: #fef3c7;
+      color: #78350f;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 0.2rem 0.65rem;
+      border-radius: 0.35rem;
+    }
+
+    /* Info-Box */
+    .info-box {
+      background-color: #f0f9ff;
+      border: 1px solid #bae6fd;
+      border-left: 6px solid var(--primary);
+      border-radius: 0.75rem;
+      padding: 1.35rem 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    /* Mitglieder-Karten */
+    .member-card {
+      background-color: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: 0.85rem;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .member-photo {
+      min-height: 200px;
+      border: none;
+      border-bottom: 2px dashed #94a3b8;
+    }
+    .member-body {
+      padding: 1.35rem;
+    }
+    .member-role {
+      display: inline-block;
+      background-color: #e0f2fe;
+      color: var(--primary-dark);
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: 0.35rem;
+      margin-bottom: 0.5rem;
+    }
+    .member-body ul {
+      padding-left: 1.2rem;
+      margin: 0.6rem 0 0;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* Kontakt-Modul */
+    .contact-box {
+      background-color: #ffffff;
+      border: 2px solid var(--primary);
+      border-radius: 1rem;
+      padding: 2rem;
+      margin-top: 2rem;
+    }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 2rem;
+    }
+    @media (max-width: 820px) {
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .form-group {
+      margin-bottom: 1.1rem;
+    }
+    .form-group label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+    }
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.7rem 0.85rem;
+      font-size: 1rem;
+      font-family: inherit;
+      border: 2px solid #94a3b8;
+      border-radius: 0.5rem;
+      background-color: #ffffff;
+      color: var(--text-main);
+    }
+
+    /* Footer */
+    footer {
+      background-color: var(--primary-dark);
+      color: #ffffff;
+      padding: 2.5rem 1.5rem;
+      margin-top: 3rem;
+    }
+    .footer-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 2rem;
+    }
+    footer a {
+      color: #ffffff;
+      text-decoration: underline;
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      margin-top: 0.75rem;
+    }
+    .footer-link-btn {
+      background: none;
+      border: none;
+      color: #ffffff;
+      text-decoration: underline;
+      font-size: 0.95rem;
+      font-family: inherit;
+      cursor: pointer;
+      padding: 0;
+    }
+  </style>
+</head>
+<body>
+
+  <a href="#main-content" class="skip-link">Direkt zum Inhalt springen</a>
+
+  <!-- Service-Leiste für schnelle Erreichbarkeit & Schriftgröße -->
+  <div class="top-bar">
+    <div class="top-bar-inner">
+      <div>
+        Telefon: <a href="tel:+491722534320">0172 – 2 53 43 20</a> &nbsp;|&nbsp;
+        E-Mail: <a href="mailto:Seniorenbeirat@Trittau.de">Seniorenbeirat@Trittau.de</a>
+      </div>
+      <button type="button" class="font-toggle-btn" id="fontToggleBtn" aria-pressed="false">
+        Schrift vergrößern (A+)
+      </button>
+    </div>
+  </div>
+
+  <!-- Kopfzeile & Hauptnavigation -->
+  <header>
+    <div class="header-inner">
+      <a href="#start" class="brand" data-target="start">
+        <div class="brand-badge" aria-hidden="true">SBT</div>
+        <div>
+          <span class="brand-title">Seniorenbeirat Team Trittau</span>
+          <span class="brand-subtitle">Interessenvertretung für Seniorinnen und Senioren in Trittau</span>
+        </div>
+      </a>
+
+      <nav aria-label="Hauptnavigation">
+        <ul>
+          <li><button type="button" class="nav-btn" data-target="start" aria-current="page">Startseite</button></li>
+          <li><button type="button" class="nav-btn" data-target="veranstaltungen">Veranstaltungen Seniorenbeirat</button></li>
+          <li><button type="button" class="nav-btn" data-target="hoehepunkte">Höhepunkte 2026</button></li>
+          <li><button type="button" class="nav-btn" data-target="ueber-uns">Über uns</button></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+
+    <!-- =====================================================================
+         1. STARTSEITE
+    ====================================================================== -->
+    <section id="page-start" class="page-section active" aria-labelledby="heading-start">
+      <div class="hero">
+        <div class="hero-grid">
+          <div class="hero-content">
+            <span class="hero-eyebrow">Willkommen in Trittau</span>
+            <h1 id="heading-start">Gemeinsam für ein lebendiges und lebenswertes Trittau 60+</h1>
+            <p>
+              Sind Sie 60+ und wohnen gerne in Trittau? Wir vom <strong>Seniorenbeirat Team Trittau</strong> setzen uns dafür ein, dass unsere Gemeinde für ältere Menschen aktiv, herzlich und gut vernetzt bleibt. Wir stehen Ihnen gern „Rede und Antwort“.
+            </p>
+            <div class="btn-group">
+              <button type="button" class="btn btn-primary" data-target="veranstaltungen">Zu den Veranstaltungen</button>
+              <button type="button" class="btn btn-secondary" data-target="ueber-uns">Kontakt &amp; Beirat kennenlernen</button>
+            </div>
+          </div>
+
+          <!-- Einstiegsbild-Platzhalter im Stil von Kiel -->
+          <div class="photo-placeholder hero-photo" role="img" aria-label="Bildplatzhalter für das Einstiegsfoto des Seniorenbeirats Team Trittau">
+            <div class="photo-icon" aria-hidden="true">📷</div>
+            <div class="photo-title">Bildplatzhalter: Einstiegsbild Trittau / Seniorenbeirat</div>
+            <div class="photo-hint">
+              Hier kann später ein freundliches Gruppenfoto des Teams oder eine Aufnahme der Trittauer Wassermühle / des Europaplatzes eingefügt werden.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <h2>Unsere Aufgaben &amp; Angebote auf einen Blick</h2>
+      <p class="section-intro">
+        Ob Unterstützung im Alltag, gesellige Treffen oder digitale Weiterbildung – hier finden Sie schnell das passende Angebot.
+      </p>
+
+      <div class="cards-grid">
+        <article class="card">
+          <div>
+            <h3>Veranstaltungen &amp; Treffpunkte</h3>
+            <p>
+              Vom Frühstück Ü60 über Ausflüge bis hin zu Vorträgen zu Sicherheit und Vorsorge: Wir organisieren regelmäßige Begegnungen in Trittau.
+            </p>
+          </div>
+          <button type="button" class="btn btn-secondary" data-target="veranstaltungen">Alle Termine ansehen</button>
+        </article>
+
+        <article class="card">
+          <div>
+            <h3>Smartphone-Kurse &amp; Digitale Hilfe</h3>
+            <p>
+              In kleinen Gruppen (maximal 7 Teilnehmende) erklären wir verständlich und in Ruhe den Umgang mit Android-Smartphones, iPhone, iPad und Künstlicher Intelligenz.
+            </p>
+          </div>
+          <button type="button" class="btn btn-secondary" data-target="veranstaltungen">Kurs-Termine entdecken</button>
+        </article>
+
+        <article class="card">
+          <div>
+            <h3>Offenes Ohr &amp; Mitgestaltung</h3>
+            <p>
+              Haben Sie Fragen, Anregungen für ein noch seniorenfreundlicheres Trittau oder möchten Sie bei unseren Projekten mithelfen? Melden Sie sich jederzeit bei uns.
+            </p>
+          </div>
+          <button type="button" class="btn btn-secondary" data-target="ueber-uns">Direkt Kontakt aufnehmen</button>
+        </article>
+      </div>
+
+      <div class="info-box">
+        <h3>Bekanntmachungen &amp; Informationen</h3>
+        <p style="margin-bottom: 0;">
+          Alle Termine werden rechtzeitig im <strong>„Hahnheider Landboten“</strong>, bei <strong>Trittau Online</strong> sowie auf dem offiziellen Portal der <a href="https://www.trittau.de/freizeit-kultur/senioren/seniorenbeirat-team-trittau/seniorenbeirat-aktivitaeten/" target="_blank" rel="noopener noreferrer">Gemeinde Trittau</a> veröffentlicht.
+        </p>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         2. VERANSTALTUNGEN SENIORENBEIRAT
+    ====================================================================== -->
+    <section id="page-veranstaltungen" class="page-section" aria-labelledby="heading-events">
+      <h1 id="heading-events" style="color: var(--primary-dark); font-size: 1.9rem;">Veranstaltungen Seniorenbeirat</h1>
+      <p class="section-intro">
+        Übersicht der Aktivitäten und Termine des Seniorenbeirats Team Trittau (auf Basis der Veranstaltungsübersicht der Gemeinde Trittau).
+      </p>
+
+      <div class="info-box">
+        <strong>Anmeldung &amp; Rückfragen zu den Terminen:</strong><br>
+        E-Mail: <a href="mailto:Seniorenbeirat@Trittau.de">Seniorenbeirat@Trittau.de</a> &nbsp;|&nbsp; Telefon: <a href="tel:+491722534320">0172 – 2 53 43 20</a><br>
+        Offizielle Terminseite der Gemeinde: <a href="https://www.trittau.de/freizeit-kultur/senioren/seniorenbeirat-team-trittau/seniorenbeirat-aktivitaeten/" target="_blank" rel="noopener noreferrer">www.trittau.de – Seniorenbeirat Aktivitäten</a>
+      </div>
+
+      <h2>Terminübersicht 2026</h2>
+      <div class="event-list">
+
+        <article class="event-item">
+          <div class="event-date">
+            10.07.2026
+            <span class="event-time">11:00 – 13:00 Uhr</span>
+          </div>
+          <div>
+            <h3 class="event-title">Stammtisch Ü60</h3>
+            <p class="event-meta">Ort: Eiscafé Griem, Trittau – Geselliges Beisammensein und Austausch.</p>
+          </div>
+        </article>
+
+        <article class="event-item">
+          <div class="event-date">
+            29.08.2026
+            <span class="event-time">18:00 – 22:00 Uhr</span>
+          </div>
+          <div>
+            <h3 class="event-title">Sommer- und Grillfest</h3>
+            <p class="event-meta">Ort: Tanzschule Dance live, Bahnhofstraße 25. Eintritt frei.</p>
+            <span class="badge-note">Anmeldung ab 19.08.2026</span>
+          </div>
+        </article>
+
+        <article class="event-item">
+          <div class="event-date">
+            01.09.2026
+            <span class="event-time">16:00 – 18:00 Uhr</span>
+          </div>
+          <div>
+            <h3 class="event-title">Vortrag: „Künstliche Intelligenz im Alltag“</h3>
+            <p class="event-meta">Mit Dr. Michael Foth im Großen Sitzungssaal der Gemeinde Trittau.</p>
+          </div>
+        </article>
+
+        <article class="event-item">
+          <div class="event-date">
+            12.09.2026
+            <span class="event-time">ab 14:00 Uhr (ca. 2 Std.)</span>
+          </div>
+          <div>
+            <h3 class="event-title">Fahrradtour durch Trittau und mehr</h3>
+            <p class="event-meta">Treffpunkt: Schützenplatz Trittau.</p>
+          </div>
+        </article>
+
+        <article class="event-item">
+          <div class="event-date">
+            24.09.2026
+            <span class="event-time">14:00 – 16:00 Uhr</span>
+          </div>
+          <div>
+            <h3 class="event-title">Historischer Rundgang durch Trittau</h3>
+            <p class="event-meta">Mit Sabine Paap. Treffpunkt: Vor der Trittauer Wassermühle.</p>
+          </div>
+        </article>
+
+        <article class="event-item">
+          <div class="event-date">
+            30.09.2026
+            <span class="event-time">ab 10:00 Uhr</span>
+          </div>
+          <div>
+            <h3 class="event-title">Öffentliche Sitzung des Seniorenbeirats</h3>
+            <p class="event-meta">Ort: Bürgerhaus Trittau. Gäste sind herzlich willkommen.</p>
+          </div>
+        </article>
+
+        <article class="event-item">
+          <div class="event-date">
+            05.10. – 08.10.2026
+            <span class="event-time">jeweils 10:00 – 12:00 Uhr</span>
+          </div>
+          <div>
+            <h3 class="event-title">Smartphone-Kurs I: Android-Einsteiger</h3>
+            <p class="event-meta">Ort: Bürgerhaus Trittau (4 x 2 Stunden). Maximal 7 Teilnehmende je Kurs.</p>
+          </div>
+        </article>
+
+        <article class="event-item">
+          <div class="event-date">
+            09.10.2026
+            <span class="event-time">10:00 – 12:00 Uhr</span>
+          </div>
+          <div>
+            <h3 class="event-title">Frühstück Ü60</h3>
+            <p class="event-meta">Ort: Tanzschule Dance live, Bahnhofstraße 25.</p>
+            <span class="badge-note">Anmeldung ab 23.09.2026</span>
+          </div>
+        </article>
+
+        <article class="event-item">
+          <div class="event-date">
+            12.10. – 15.10.2026
+            <span class="event-time">jeweils 10:00 – 12:00 Uhr</span>
+          </div>
+          <div>
+            <h3 class="event-title">Smartphone-Kurs II: iPhone &amp; iPad</h3>
+            <p class="event-meta">Ort: Bürgerhaus Trittau (4 x 2 Stunden). Maximal 7 Teilnehmende je Kurs.</p>
+          </div>
+        </article>
+
+        <article class="event-item">
+          <div class="event-date">
+            06.11.2026
+            <span class="event-time">15:30 – 17:30 Uhr</span>
+          </div>
+          <div>
+            <h3 class="event-title">Fröbel-Sterne und Falz-Schachteln basteln</h3>
+            <p class="event-meta">Mit Heinke Baars für Eltern, Großeltern und Kinder (ab 6 Jahren) im Bürgerhaus.</p>
+            <span class="badge-note">Anmeldung ab 28.10.2026</span>
+          </div>
+        </article>
+
+        <article class="event-item">
+          <div class="event-date">
+            07.11.2026
+            <span class="event-time">18:30 – 22:30 Uhr</span>
+          </div>
+          <div>
+            <h3 class="event-title">Oldie-Party</h3>
+            <p class="event-meta">Ort: Tanzschule Dance live, Bahnhofstraße 25. Vorverkauf und Abendkasse.</p>
+          </div>
+        </article>
+
+        <article class="event-item">
+          <div class="event-date">
+            09.11. – 12.11.2026
+            <span class="event-time">jeweils 10:00 – 12:00 Uhr</span>
+          </div>
+          <div>
+            <h3 class="event-title">Smartphone-Kurs III: Android Vorkenntnisse</h3>
+            <p class="event-meta">Ort: Bürgerhaus Trittau (4 x 2 Stunden). Maximal 7 Teilnehmende je Kurs.</p>
+          </div>
+        </article>
+
+        <article class="event-item">
+          <div class="event-date">
+            12.11.2026
+            <span class="event-time">15:00 – 17:00 Uhr</span>
+          </div>
+          <div>
+            <h3 class="event-title">Fragen und Antworten zum Thema „Patientenverfügung“</h3>
+            <p class="event-meta">Mit Frau Dr. Angela Spriestersbach in der Trittauer Wassermühle.</p>
+          </div>
+        </article>
+
+        <article class="event-item">
+          <div class="event-date">
+            20.11.2026
+            <span class="event-time">10:00 – 12:00 Uhr</span>
+          </div>
+          <div>
+            <h3 class="event-title">Frühstück Ü60 &amp; Sicherheitsberatung der Polizei</h3>
+            <p class="event-meta">Ort: Großer Gemeindesaal Trittau.</p>
+            <span class="badge-note">Anmeldung ab 11.11.2026</span>
+          </div>
+        </article>
+
+        <article class="event-item">
+          <div class="event-date">
+            05.12.2026
+            <span class="event-time">16:00 – 18:00 Uhr</span>
+          </div>
+          <div>
+            <h3 class="event-title">Advents-Nachmittag mit „Märchen &amp; Harfenklang“</h3>
+            <p class="event-meta">Mit Anja Wallbaum in der Tanzschule Dance live.</p>
+          </div>
+        </article>
+
+        <article class="event-item">
+          <div class="event-date">
+            11.12.2026
+            <span class="event-time">ab 15:30 Uhr</span>
+          </div>
+          <div>
+            <h3 class="event-title">Weihnachtspunsch auf dem Europaplatz</h3>
+            <p class="event-meta">Ort: Europaplatz Trittau – Gemeinsamer Jahresausklang in vorweihnachtlicher Atmosphäre.</p>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         3. HÖHEPUNKTE 2026
+    ====================================================================== -->
+    <section id="page-hoehepunkte" class="page-section" aria-labelledby="heading-highlights">
+      <h1 id="heading-highlights" style="color: var(--primary-dark); font-size: 1.9rem;">Höhepunkte 2026</h1>
+      <p class="section-intro">
+        Ein Rückblick auf besondere Veranstaltungen, Ausflüge und Begegnungen des Seniorenbeirats Team Trittau im Jahr 2026. Diese Bereiche können fortlaufend mit ausführlichen Berichten und eigenen Fotos ergänzt werden.
+      </p>
+
+      <div class="cards-grid">
+
+        <article class="card" style="padding: 0; overflow: hidden;">
+          <div class="photo-placeholder" style="border: none; border-bottom: 2px dashed #94a3b8; min-height: 210px;">
+            <div class="photo-icon" aria-hidden="true">🖼️</div>
+            <div class="photo-title">Bildplatzhalter: Sommer- und Grillfest</div>
+            <div class="photo-hint">Hier später 1–2 Fotos vom Grillfest in der Tanzschule Dance live (29.08.2026) einfügen.</div>
+          </div>
+          <div style="padding: 1.5rem;">
+            <span class="member-role">August 2026</span>
+            <h3>Sommer- und Grillfest in Trittau</h3>
+            <p>
+              Ein geselliger Abend mit guten Gesprächen, Musik und kulinarischer Stärkung bei freiem Eintritt in der Tanzschule Dance live.
+            </p>
+            <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 0;">
+              <em>[Platzhalter für ausführlichen Rückblicksbericht]</em>
+            </p>
+          </div>
+        </article>
+
+        <article class="card" style="padding: 0; overflow: hidden;">
+          <div class="photo-placeholder" style="border: none; border-bottom: 2px dashed #94a3b8; min-height: 210px;">
+            <div class="photo-icon" aria-hidden="true">🖼️</div>
+            <div class="photo-title">Bildplatzhalter: Vortrag &amp; Rundgang</div>
+            <div class="photo-hint">Hier später Fotos vom KI-Vortrag (01.09.2026) oder dem historischen Rundgang an der Wassermühle (24.09.2026) ergänzen.</div>
+          </div>
+          <div style="padding: 1.5rem;">
+            <span class="member-role">September 2026</span>
+            <h3>Wissen, Bewegung &amp; Heimatgeschichte</h3>
+            <p>
+              Von „Künstliche Intelligenz im Alltag“ über die gemeinsame Fahrradtour bis zum historischen Rundgang rund um die Wassermühle mit Sabine Paap.
+            </p>
+            <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 0;">
+              <em>[Platzhalter für ausführlichen Rückblicksbericht]</em>
+            </p>
+          </div>
+        </article>
+
+        <article class="card" style="padding: 0; overflow: hidden;">
+          <div class="photo-placeholder" style="border: none; border-bottom: 2px dashed #94a3b8; min-height: 210px;">
+            <div class="photo-icon" aria-hidden="true">🖼️</div>
+            <div class="photo-title">Bildplatzhalter: Smartphone-Kurse</div>
+            <div class="photo-hint">Hier später ein Foto aus den Kleingruppen-Kursen im Bürgerhaus einfügen.</div>
+          </div>
+          <div style="padding: 1.5rem;">
+            <span class="member-role">Oktober &amp; November 2026</span>
+            <h3>Smartphone-Kurse im Bürgerhaus</h3>
+            <p>
+              Drei praxisnahe Kurse für Android-Einsteiger, iPhone/iPad sowie Fortgeschrittene in kleinen Gruppen mit persönlicher Begleitung.
+            </p>
+            <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 0;">
+              <em>[Platzhalter für ausführlichen Rückblicksbericht]</em>
+            </p>
+          </div>
+        </article>
+
+        <article class="card" style="padding: 0; overflow: hidden;">
+          <div class="photo-placeholder" style="border: none; border-bottom: 2px dashed #94a3b8; min-height: 210px;">
+            <div class="photo-icon" aria-hidden="true">🖼️</div>
+            <div class="photo-title">Bildplatzhalter: Oldie-Party &amp; Advent</div>
+            <div class="photo-hint">Hier später Fotos von der Oldie-Party (07.11.2026) oder dem Advents-Nachmittag einfügen.</div>
+          </div>
+          <div style="padding: 1.5rem;">
+            <span class="member-role">November &amp; Dezember 2026</span>
+            <h3>Oldie-Party &amp; Vorweihnachtszeit</h3>
+            <p>
+              Tanzen bei der Oldie-Party, Sicherheitsberatung der Polizei, Märchen &amp; Harfenklang sowie Weihnachtspunsch auf dem Europaplatz.
+            </p>
+            <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 0;">
+              <em>[Platzhalter für ausführlichen Rückblicksbericht]</em>
+            </p>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         4. ÜBER UNS & KONTAKT
+    ====================================================================== -->
+    <section id="page-ueber-uns" class="page-section" aria-labelledby="heading-about">
+      <h1 id="heading-about" style="color: var(--primary-dark); font-size: 1.9rem;">Über uns – Seniorenbeirat Team Trittau</h1>
+      <p class="section-intro">
+        Wir vertreten die Interessen der Generation 60+ in der Gemeinde Trittau. Damit Sie wissen, mit wem Sie es zu tun haben, stellen sich die Mitglieder des Beirats hier kurz vor.
+      </p>
+
+      <div class="cards-grid">
+
+        <!-- Michael Reinert -->
+        <article class="member-card">
+          <div class="photo-placeholder member-photo">
+            <div class="photo-icon" aria-hidden="true">👤</div>
+            <div class="photo-title">Bildplatzhalter: Michael Reinert</div>
+            <div class="photo-hint">Porträtfoto hier ergänzen</div>
+          </div>
+          <div class="member-body">
+            <span class="member-role">1. Vorsitzender</span>
+            <h3>Michael Reinert</h3>
+            <ul>
+              <li>Mitglied im Seniorenbeirat Trittau seit dem 16.12.2021</li>
+              <li>Wohnt seit 30 Jahren in Trittau</li>
+              <li>Category Manager – nicht mehr berufstätig</li>
+              <li>Verheiratet, 3 Kinder, 1 Enkelin</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- Sabine Petersen-Knofe -->
+        <article class="member-card">
+          <div class="photo-placeholder member-photo">
+            <div class="photo-icon" aria-hidden="true">👤</div>
+            <div class="photo-title">Bildplatzhalter: Sabine Petersen-Knofe</div>
+            <div class="photo-hint">Porträtfoto hier ergänzen</div>
+          </div>
+          <div class="member-body">
+            <span class="member-role">2. Vorsitzende</span>
+            <h3>Sabine Petersen-Knofe</h3>
+            <ul>
+              <li>Mitglied im Seniorenbeirat Trittau seit dem 09.12.2025</li>
+              <li>Wohnt seit knapp 10 Jahren in Trittau</li>
+              <li>Sozialpädagogin – seit 2023 in Rente</li>
+              <li>Verwitwet, 2 Kinder, 1 Enkel</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- Andrea Lauenstein -->
+        <article class="member-card">
+          <div class="photo-placeholder member-photo">
+            <div class="photo-icon" aria-hidden="true">👤</div>
+            <div class="photo-title">Bildplatzhalter: Andrea Lauenstein</div>
+            <div class="photo-hint">Porträtfoto hier ergänzen</div>
+          </div>
+          <div class="member-body">
+            <span class="member-role">Kassenprüfer*in</span>
+            <h3>Andrea Lauenstein</h3>
+            <ul>
+              <li>Mitglied im Seniorenbeirat Trittau seit dem 09.12.2025</li>
+              <li>Wohnt seit 13 Jahren in Trittau</li>
+              <li>Personalbuchhalter*in – nicht mehr berufstätig</li>
+              <li>Geschieden, 2 erwachsene Kinder, 1 Enkel*in</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- Urte Reimer -->
+        <article class="member-card">
+          <div class="photo-placeholder member-photo">
+            <div class="photo-icon" aria-hidden="true">👤</div>
+            <div class="photo-title">Bildplatzhalter: Urte Reimer</div>
+            <div class="photo-hint">Porträtfoto hier ergänzen</div>
+          </div>
+          <div class="member-body">
+            <span class="member-role">Schriftführer*in</span>
+            <h3>Urte Reimer</h3>
+            <ul>
+              <li>Mitglied im Seniorenbeirat Trittau seit dem 09.12.2025</li>
+              <li>Wohnt seit einem Jahr in Trittau</li>
+              <li>Erzieherin – nicht mehr berufstätig</li>
+              <li>Verheiratet, 2 Kinder, 4 Enkel</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- Knut Eckermann -->
+        <article class="member-card">
+          <div class="photo-placeholder member-photo">
+            <div class="photo-icon" aria-hidden="true">👤</div>
+            <div class="photo-title">Bildplatzhalter: Knut Eckermann</div>
+            <div class="photo-hint">Porträtfoto hier ergänzen</div>
+          </div>
+          <div class="member-body">
+            <span class="member-role">Beisitzer</span>
+            <h3>Knut Eckermann</h3>
+            <ul>
+              <li>Mitglied im Seniorenbeirat Trittau seit dem 09.12.2025</li>
+              <li>Wohnt seit 30 Jahren in Trittau</li>
+              <li>Elektroinstallateur / Drucker – nicht mehr berufstätig</li>
+              <li>Verheiratet, 4 erwachsene Kinder, 2 Enkel</li>
+            </ul>
+          </div>
+        </article>
+
+      </div>
+
+      <!-- Kontakt- und E-Mail-Modul -->
+      <div class="contact-box" id="kontakt-modul">
+        <h2>Kontakt &amp; E-Mail an den Seniorenbeirat</h2>
+        <div class="contact-grid">
+          <div>
+            <p>
+              Haben Sie Fragen zu unseren Veranstaltungen, benötigen Sie Unterstützung oder möchten Sie eine Idee einbringen? Schreiben Sie uns gerne eine E-Mail oder rufen Sie uns an:
+            </p>
+            <p style="font-size: 1.1rem;">
+              <strong>E-Mail:</strong> <a href="mailto:Seniorenbeirat@Trittau.de">Seniorenbeirat@Trittau.de</a><br>
+              <strong>Telefon:</strong> <a href="tel:+491722534320">0172 – 2 53 43 20</a>
+            </p>
+            <p style="font-size: 0.95rem; color: var(--text-muted);">
+              <strong>Ansprechpartner in der Gemeindeverwaltung Trittau:</strong><br>
+              FD 3/2 Fachdienst Kinder, Jugend und Kultur<br>
+              Europaplatz 5, 22946 Trittau<br>
+              Telefon: 04154 8079-0
+            </p>
+          </div>
+
+          <!-- Direktes E-Mail-Formular (öffnet das E-Mail-Programm mit vorausgefüllter Nachricht) -->
+          <form id="emailContactForm">
+            <div class="form-group">
+              <label for="senderName">Ihr Name *</label>
+              <input type="text" id="senderName" name="senderName" required placeholder="Vor- und Nachname">
+            </div>
+            <div class="form-group">
+              <label for="senderSubject">Betreff *</label>
+              <input type="text" id="senderSubject" name="senderSubject" required placeholder="z. B. Anfrage zu einer Veranstaltung">
+            </div>
+            <div class="form-group">
+              <label for="senderMessage">Ihre Nachricht *</label>
+              <textarea id="senderMessage" name="senderMessage" rows="4" required placeholder="Schreiben Sie hier Ihr Anliegen..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">E-Mail an Seniorenbeirat vorbereiten</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         5. PLATZHALTER: IMPRESSUM & DATENSCHUTZ
+    ====================================================================== -->
+    <section id="page-impressum" class="page-section" aria-labelledby="heading-imprint">
+      <h1 id="heading-imprint" style="color: var(--primary-dark);">Impressum (Platzhalter)</h1>
+      <div class="card">
+        <p><strong>Angaben gemäß § 5 DDG (Platzhalter – bitte vor Veröffentlichung vervollständigen):</strong></p>
+        <p>
+          Seniorenbeirat Team Trittau<br>
+          Vertreten durch den 1. Vorsitzenden: Michael Reinert<br>
+          c/o Gemeindeverwaltung Trittau<br>
+          Europaplatz 5<br>
+          22946 Trittau
+        </p>
+        <p>
+          <strong>Kontakt:</strong><br>
+          Telefon: 0172 – 2 53 43 20<br>
+          E-Mail: Seniorenbeirat@Trittau.de
+        </p>
+        <p style="color: var(--text-muted); font-size: 0.92rem;">
+          <em>Hinweis: Bitte ergänzen Sie hier vor dem Live-Gang die vollständigen rechtlichen Pflichtangaben sowie die verantwortliche Person für redaktionelle Inhalte.</em>
+        </p>
+        <div>
+          <button type="button" class="btn btn-secondary" data-target="start">Zurück zur Startseite</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="page-datenschutz" class="page-section" aria-labelledby="heading-privacy">
+      <h1 id="heading-privacy" style="color: var(--primary-dark);">Datenschutzerklärung (Platzhalter)</h1>
+      <div class="card">
+        <p><strong>Datenschutzhinweise (Platzhalter – bitte vor Veröffentlichung durch einen passenden Datenschutztext ersetzen):</strong></p>
+        <p>
+          Der Schutz Ihrer persönlichen Daten ist uns ein wichtiges Anliegen. Diese Website verzichtet bewusst auf Werbe-Tracker, Analyse-Cookies und externe Schriftarten-Server.
+        </p>
+        <p>
+          Wenn Sie uns per E-Mail kontaktieren, werden Ihre Angaben inklusive der von Ihnen angegebenen Kontaktdaten zwecks Bearbeitung der Anfrage und für den Fall von Anschlussfragen beim Seniorenbeirat Team Trittau gespeichert. Diese Daten geben wir nicht ohne Ihre Einwilligung weiter.
+        </p>
+        <p style="color: var(--text-muted); font-size: 0.92rem;">
+          <em>Hinweis: Bitte tragen Sie hier vor dem Live-Gang die vollständigen Angaben zum Verantwortlichen, zum Hosting-Anbieter (z. B. Hostinger, GitHub Pages oder Cloudflare Pages) sowie zu Ihren Betroffenenrechten (Auskunft, Löschung, Widerspruch) ein.</em>
+        </p>
+        <div>
+          <button type="button" class="btn btn-secondary" data-target="start">Zurück zur Startseite</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Fußzeile -->
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <strong>Seniorenbeirat Team Trittau</strong><br>
+        22946 Trittau, Schleswig-Holstein<br>
+        E-Mail: <a href="mailto:Seniorenbeirat@Trittau.de">Seniorenbeirat@Trittau.de</a> &nbsp;|&nbsp;
+        Telefon: <a href="tel:+491722534320">0172 – 2 53 43 20</a>
+      </div>
+
+      <div>
+        <div>Offizielle Informationen der Gemeinde:</div>
+        <div class="footer-links">
+          <a href="https://www.trittau.de/portal/seiten/seniorenbeirat-team-trittau-900000218-27160.html" target="_blank" rel="noopener noreferrer">Seniorenbeirat bei trittau.de</a>
+          <button type="button" class="footer-link-btn" data-target="impressum">Impressum</button>
+          <button type="button" class="footer-link-btn" data-target="datenschutz">Datenschutz</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Seitennavigation zwischen den Unterseiten
+    const navButtons = document.querySelectorAll('[data-target]');
+    const sections = document.querySelectorAll('.page-section');
+    const mainNavBtns = document.querySelectorAll('.nav-btn');
+
+    function showPage(targetId) {
+      sections.forEach(sec => {
+        sec.classList.toggle('active', sec.id === 'page-' + targetId);
+      });
+      mainNavBtns.forEach(btn => {
+        if (btn.dataset.target === targetId) {
+          btn.setAttribute('aria-current', 'page');
+        } else {
+          btn.removeAttribute('aria-current');
+        }
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    navButtons.forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        showPage(btn.dataset.target);
+      });
+    });
+
+    // Barrierefreiheit: Schriftgröße umschalten (Normal / Groß)
+    const fontToggleBtn = document.getElementById('fontToggleBtn');
+    fontToggleBtn.addEventListener('click', () => {
+      const isLarge = document.documentElement.classList.toggle('large-text');
+      fontToggleBtn.setAttribute('aria-pressed', String(isLarge));
+      fontToggleBtn.textContent = isLarge ? 'Normale Schrift (A)' : 'Schrift vergrößern (A+)';
+    });
+
+    // Kontaktformular: Öffnet das E-Mail-Programm des Nutzers mit vorausgefülltem Text
+    const emailForm = document.getElementById('emailContactForm');
+    emailForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('senderName').value.trim();
+      const subject = document.getElementById('senderSubject').value.trim();
+      const message = document.getElementById('senderMessage').value.trim();
+
+      const mailtoSubject = encodeURIComponent('[Website-Anfrage] ' + subject);
+      const mailtoBody = encodeURIComponent(
+        'Guten Tag,\n\n' + message + '\n\nFreundliche Grüße\n' + name
+      );
+
+      window.location.href = `mailto:Seniorenbeirat@Trittau.de?subject=${mailtoSubject}&body=${mailtoBody}`;
+    });
+  </script>
+
+</body>
+</html>
