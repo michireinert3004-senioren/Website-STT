@@ -6,17 +6,20 @@
   <title>Seniorenbeirat Team Trittau – Gemeinsam aktiv in Trittau</title>
   <style>
     :root {
-      --primary: #164e63;       /* Ruhiges, kontraststarkes Tiefblau */
-      --primary-dark: #0e3442;
-      --accent: #b45309;        /* Warmes Bernstein für klare Akzente */
+      --primary: #005ca9;           /* Kräftiges Blau angelehnt an den Flyer */
+      --primary-dark: #003f75;      /* Dunkles Flyer-Blau für Kontrast & Footer */
+      --primary-soft: #e6f2fc;      /* Helles Blau für dezente Flächen */
+      --flyer-yellow: #ffd900;      /* Leuchtendes Gelb aus dem Flyer als Akzent */
+      --flyer-yellow-soft: #fffbeb; /* Sehr helles, augenschonendes Gelb für Info-/Akzentboxen */
+      --flyer-red: #c81e1e;         /* Akzentfarbe angelehnt an das „1. Halbjahr 2026“-Badge */
       --bg-body: #f8fafc;
       --bg-card: #ffffff;
       --bg-muted: #e2e8f0;
       --text-main: #0f172a;
       --text-muted: #334155;
       --border-color: #cbd5e1;
-      --focus-ring: #d97706;
-      --base-font-size: 19px;   /* Seniorengerechte Grundschriftgröße */
+      --focus-ring: #005ca9;
+      --base-font-size: 19px;       /* Seniorengerechte Grundschriftgröße */
     }
 
     html {
@@ -45,7 +48,7 @@
       position: absolute;
       top: -100px;
       left: 1rem;
-      background: var(--primary);
+      background: var(--primary-dark);
       color: #fff;
       padding: 0.75rem 1.25rem;
       border-radius: 0.5rem;
@@ -59,7 +62,7 @@
 
     /* Fokus-Rahmen für Barrierefreiheit */
     a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
-      outline: 3px solid var(--focus-ring);
+      outline: 3px solid var(--flyer-red);
       outline-offset: 3px;
     }
 
@@ -69,6 +72,7 @@
       color: #ffffff;
       padding: 0.5rem 1.5rem;
       font-size: 0.88rem;
+      border-bottom: 3px solid var(--flyer-yellow);
     }
     .top-bar-inner {
       max-width: 1140px;
@@ -84,27 +88,27 @@
       text-decoration: underline;
     }
     .font-toggle-btn {
-      background: #ffffff;
+      background: var(--flyer-yellow);
       color: var(--primary-dark);
-      border: 2px solid #ffffff;
+      border: 2px solid var(--flyer-yellow);
       border-radius: 0.4rem;
       padding: 0.3rem 0.75rem;
       font-size: 0.88rem;
-      font-weight: 700;
+      font-weight: 800;
       cursor: pointer;
     }
     .font-toggle-btn:hover {
-      background: var(--bg-muted);
+      background: #facc15;
     }
 
     /* Header & Navigation */
     header {
       background-color: #ffffff;
-      border-bottom: 3px solid var(--primary);
+      border-bottom: 4px solid var(--primary);
       position: sticky;
       top: 0;
       z-index: 500;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+      box-shadow: 0 2px 8px rgba(0, 63, 117, 0.08);
     }
     .header-inner {
       max-width: 1140px;
@@ -124,16 +128,17 @@
       color: var(--primary-dark);
     }
     .brand-badge {
-      width: 52px;
-      height: 52px;
+      width: 54px;
+      height: 54px;
       background-color: var(--primary);
       color: #ffffff;
+      border: 3px solid var(--flyer-yellow);
       border-radius: 0.75rem;
       display: flex;
       align-items: center;
       justify-content: center;
       font-weight: 800;
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       flex-shrink: 0;
     }
     .brand-title {
@@ -168,7 +173,8 @@
       transition: background-color 0.15s, color 0.15s;
     }
     .nav-btn:hover {
-      background-color: var(--bg-muted);
+      background-color: var(--primary-soft);
+      color: var(--primary-dark);
     }
     .nav-btn[aria-current="page"] {
       background-color: var(--primary);
@@ -189,14 +195,15 @@
       display: block;
     }
 
-    /* Hero-Bereich (angelehnt an Seniorenbeirat Kiel: großes Einstiegsbild + klare Botschaft) */
+    /* Hero-Bereich (angelehnt an Seniorenbeirat Kiel + Flyer-Farben) */
     .hero {
       background-color: #ffffff;
       border: 1px solid var(--border-color);
+      border-top: 6px solid var(--flyer-yellow);
       border-radius: 1rem;
       overflow: hidden;
       margin-bottom: 2.5rem;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+      box-shadow: 0 4px 12px rgba(0, 63, 117, 0.06);
     }
     .hero-grid {
       display: grid;
@@ -213,12 +220,14 @@
       display: flex;
       flex-direction: column;
       justify-content: center;
+      background: linear-gradient(180deg, var(--flyer-yellow-soft) 0%, #ffffff 55%);
     }
     .hero-eyebrow {
       display: inline-block;
-      background-color: #e0f2fe;
+      background-color: var(--flyer-yellow);
       color: var(--primary-dark);
-      font-weight: 700;
+      border: 1px solid #eab308;
+      font-weight: 800;
       font-size: 0.9rem;
       padding: 0.25rem 0.75rem;
       border-radius: 999px;
@@ -229,11 +238,11 @@
       margin: 0 0 1rem;
       font-size: 2rem;
       line-height: 1.25;
-      color: var(--primary-dark);
+      color: var(--primary);
     }
     .hero p {
       margin: 0 0 1.5rem;
-      color: var(--text-muted);
+      color: var(--text-main);
     }
     .hero-image {
       width: 100%;
@@ -279,14 +288,14 @@
       border-color: var(--primary);
     }
     .btn-secondary:hover {
-      background-color: #f0f9ff;
+      background-color: var(--primary-soft);
     }
 
     /* Saubere Bildplatzhalter */
     .photo-placeholder {
-      background-color: #e2e8f0;
-      border: 2px dashed #64748b;
-      color: #1e293b;
+      background-color: var(--flyer-yellow-soft);
+      border: 2px dashed var(--primary);
+      color: var(--text-main);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -307,7 +316,7 @@
     }
     .photo-hint {
       font-size: 0.88rem;
-      color: #334155;
+      color: var(--text-muted);
       max-width: 340px;
     }
 
@@ -316,12 +325,12 @@
       font-size: 1.65rem;
       color: var(--primary-dark);
       margin: 0 0 0.75rem;
-      border-bottom: 2px solid var(--bg-muted);
+      border-bottom: 3px solid var(--flyer-yellow);
       padding-bottom: 0.4rem;
     }
     h3 {
       font-size: 1.25rem;
-      color: var(--primary-dark);
+      color: var(--primary);
       margin: 0 0 0.5rem;
     }
     .section-intro {
@@ -339,9 +348,10 @@
     .card {
       background-color: var(--bg-card);
       border: 1px solid var(--border-color);
+      border-left: 5px solid var(--primary);
       border-radius: 0.85rem;
       padding: 1.5rem;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+      box-shadow: 0 2px 6px rgba(0, 63, 117, 0.05);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -397,9 +407,9 @@
     .badge-note {
       display: inline-block;
       margin-top: 0.5rem;
-      background-color: #fef3c7;
-      color: #78350f;
-      font-weight: 700;
+      background-color: var(--flyer-yellow);
+      color: var(--primary-dark);
+      font-weight: 800;
       font-size: 0.85rem;
       padding: 0.2rem 0.65rem;
       border-radius: 0.35rem;
@@ -407,8 +417,8 @@
 
     /* Info-Box */
     .info-box {
-      background-color: #f0f9ff;
-      border: 1px solid #bae6fd;
+      background-color: var(--flyer-yellow-soft);
+      border: 1px solid #facc15;
       border-left: 6px solid var(--primary);
       border-radius: 0.75rem;
       padding: 1.35rem 1.5rem;
@@ -427,16 +437,16 @@
     .member-photo {
       min-height: 200px;
       border: none;
-      border-bottom: 2px dashed #94a3b8;
+      border-bottom: 2px dashed var(--primary);
     }
     .member-body {
       padding: 1.35rem;
     }
     .member-role {
       display: inline-block;
-      background-color: #e0f2fe;
+      background-color: var(--primary-soft);
       color: var(--primary-dark);
-      font-weight: 700;
+      font-weight: 800;
       font-size: 0.85rem;
       padding: 0.2rem 0.6rem;
       border-radius: 0.35rem;
@@ -453,6 +463,7 @@
     .contact-box {
       background-color: #ffffff;
       border: 2px solid var(--primary);
+      border-top: 6px solid var(--flyer-yellow);
       border-radius: 1rem;
       padding: 2rem;
       margin-top: 2rem;
@@ -489,8 +500,9 @@
 
     /* Footer */
     footer {
-      background-color: var(--primary-dark);
+      background-color: var(--primary);
       color: #ffffff;
+      border-top: 5px solid var(--flyer-yellow);
       padding: 2.5rem 1.5rem;
       margin-top: 3rem;
     }
@@ -545,7 +557,7 @@
   <header>
     <div class="header-inner">
       <a href="#start" class="brand" data-target="start">
-        <div class="brand-badge" aria-hidden="true">SBT</div>
+        <div class="brand-badge" aria-hidden="true">60+</div>
         <div>
           <span class="brand-title">Seniorenbeirat Team Trittau</span>
           <span class="brand-subtitle">Interessenvertretung für Seniorinnen und Senioren in Trittau</span>
@@ -572,10 +584,10 @@
       <div class="hero">
         <div class="hero-grid">
           <div class="hero-content">
-            <span class="hero-eyebrow">Willkommen in Trittau</span>
-            <h1 id="heading-start">Gemeinsam für ein lebendiges und lebenswertes Trittau 60+</h1>
+            <span class="hero-eyebrow">Willkommen in Trittau · 60plus</span>
+            <h1 id="heading-start">Gemeinsam für ein lebendiges und lebenswertes Trittau</h1>
             <p>
-              Sind Sie 60+ und wohnen gerne in Trittau? Wir vom <strong>Seniorenbeirat Team Trittau</strong> setzen uns dafür ein, dass unsere Gemeinde für ältere Menschen aktiv, herzlich und gut vernetzt bleibt. Wir stehen Ihnen gern „Rede und Antwort“.
+              Sind Sie 60plus und wohnen gerne in Trittau? Wir vom <strong>Seniorenbeirat Team Trittau</strong> setzen uns dafür ein, dass Trittau ein lebendiger Ort für unsere Generation bleibt und sich gut weiterentwickelt.
             </p>
             <div class="btn-group">
               <button type="button" class="btn btn-primary" data-target="veranstaltungen">Zu den Veranstaltungen</button>
@@ -641,7 +653,7 @@
          2. VERANSTALTUNGEN SENIORENBEIRAT
     ====================================================================== -->
     <section id="page-veranstaltungen" class="page-section" aria-labelledby="heading-events">
-      <h1 id="heading-events" style="color: var(--primary-dark); font-size: 1.9rem;">Veranstaltungen Seniorenbeirat</h1>
+      <h1 id="heading-events" style="color: var(--primary); font-size: 1.9rem;">Veranstaltungen Seniorenbeirat</h1>
       <p class="section-intro">
         Übersicht der Aktivitäten und Termine des Seniorenbeirats Team Trittau (auf Basis der Veranstaltungsübersicht der Gemeinde Trittau).
       </p>
@@ -842,7 +854,7 @@
          3. HÖHEPUNKTE 2026
     ====================================================================== -->
     <section id="page-hoehepunkte" class="page-section" aria-labelledby="heading-highlights">
-      <h1 id="heading-highlights" style="color: var(--primary-dark); font-size: 1.9rem;">Höhepunkte 2026</h1>
+      <h1 id="heading-highlights" style="color: var(--primary); font-size: 1.9rem;">Höhepunkte 2026</h1>
       <p class="section-intro">
         Ein Rückblick auf besondere Veranstaltungen, Ausflüge und Begegnungen des Seniorenbeirats Team Trittau im Jahr 2026. Diese Bereiche können fortlaufend mit ausführlichen Berichten und eigenen Fotos ergänzt werden.
       </p>
@@ -850,7 +862,7 @@
       <div class="cards-grid">
 
         <article class="card" style="padding: 0; overflow: hidden;">
-          <div class="photo-placeholder" style="border: none; border-bottom: 2px dashed #94a3b8; min-height: 210px;">
+          <div class="photo-placeholder" style="border: none; border-bottom: 2px dashed var(--primary); min-height: 210px;">
             <div class="photo-icon" aria-hidden="true">🖼️</div>
             <div class="photo-title">Bildplatzhalter: Sommer- und Grillfest</div>
             <div class="photo-hint">Hier später 1–2 Fotos vom Grillfest in der Tanzschule Dance live (29.08.2026) einfügen.</div>
@@ -868,7 +880,7 @@
         </article>
 
         <article class="card" style="padding: 0; overflow: hidden;">
-          <div class="photo-placeholder" style="border: none; border-bottom: 2px dashed #94a3b8; min-height: 210px;">
+          <div class="photo-placeholder" style="border: none; border-bottom: 2px dashed var(--primary); min-height: 210px;">
             <div class="photo-icon" aria-hidden="true">🖼️</div>
             <div class="photo-title">Bildplatzhalter: Vortrag &amp; Rundgang</div>
             <div class="photo-hint">Hier später Fotos vom KI-Vortrag (01.09.2026) oder dem historischen Rundgang an der Wassermühle (24.09.2026) ergänzen.</div>
@@ -886,7 +898,7 @@
         </article>
 
         <article class="card" style="padding: 0; overflow: hidden;">
-          <div class="photo-placeholder" style="border: none; border-bottom: 2px dashed #94a3b8; min-height: 210px;">
+          <div class="photo-placeholder" style="border: none; border-bottom: 2px dashed var(--primary); min-height: 210px;">
             <div class="photo-icon" aria-hidden="true">🖼️</div>
             <div class="photo-title">Bildplatzhalter: Smartphone-Kurse</div>
             <div class="photo-hint">Hier später ein Foto aus den Kleingruppen-Kursen im Bürgerhaus einfügen.</div>
@@ -904,7 +916,7 @@
         </article>
 
         <article class="card" style="padding: 0; overflow: hidden;">
-          <div class="photo-placeholder" style="border: none; border-bottom: 2px dashed #94a3b8; min-height: 210px;">
+          <div class="photo-placeholder" style="border: none; border-bottom: 2px dashed var(--primary); min-height: 210px;">
             <div class="photo-icon" aria-hidden="true">🖼️</div>
             <div class="photo-title">Bildplatzhalter: Oldie-Party &amp; Advent</div>
             <div class="photo-hint">Hier später Fotos von der Oldie-Party (07.11.2026) oder dem Advents-Nachmittag einfügen.</div>
@@ -928,7 +940,7 @@
          4. ÜBER UNS & KONTAKT
     ====================================================================== -->
     <section id="page-ueber-uns" class="page-section" aria-labelledby="heading-about">
-      <h1 id="heading-about" style="color: var(--primary-dark); font-size: 1.9rem;">Über uns – Seniorenbeirat Team Trittau</h1>
+      <h1 id="heading-about" style="color: var(--primary); font-size: 1.9rem;">Über uns – Seniorenbeirat Team Trittau</h1>
       <p class="section-intro">
         Wir vertreten die Interessen der Generation 60+ in der Gemeinde Trittau. Damit Sie wissen, mit wem Sie es zu tun haben, stellen sich die Mitglieder des Beirats hier kurz vor.
       </p>
@@ -1076,7 +1088,7 @@
          5. PLATZHALTER: IMPRESSUM & DATENSCHUTZ
     ====================================================================== -->
     <section id="page-impressum" class="page-section" aria-labelledby="heading-imprint">
-      <h1 id="heading-imprint" style="color: var(--primary-dark);">Impressum (Platzhalter)</h1>
+      <h1 id="heading-imprint" style="color: var(--primary);">Impressum (Platzhalter)</h1>
       <div class="card">
         <p><strong>Angaben gemäß § 5 DDG (Platzhalter – bitte vor Veröffentlichung vervollständigen):</strong></p>
         <p>
@@ -1101,7 +1113,7 @@
     </section>
 
     <section id="page-datenschutz" class="page-section" aria-labelledby="heading-privacy">
-      <h1 id="heading-privacy" style="color: var(--primary-dark);">Datenschutzerklärung (Platzhalter)</h1>
+      <h1 id="heading-privacy" style="color: var(--primary);">Datenschutzerklärung (Platzhalter)</h1>
       <div class="card">
         <p><strong>Datenschutzhinweise (Platzhalter – bitte vor Veröffentlichung durch einen passenden Datenschutztext ersetzen):</strong></p>
         <p>
